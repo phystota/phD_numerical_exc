@@ -23,7 +23,7 @@ import matplotlib.pyplot as plt
     vdrift     : constant drift velocity added to dz/dt equation
 
     mirror_mode: Evolves vpar using a magnetic-mirror force from 2.20 Poli's notes
-                -- "True" : dvpar/dt = - mu/m * B0 * R0 * z / (x + R0) ^ 3
+                -- "True" : dvpar/dt = - mu/m * B0 * R0 * z / (x + R0) ^ 2
                 -- "False": vpar     = const
     mu_m       : mu/m = magnetic moment divided by mass
     B0         : magnetic field scale at R0 [T]
@@ -50,7 +50,7 @@ def euler_solution(R0, x0, z0, dt, t_end, omega_mode = "const", omega0=1.0, vpar
         # mirror force: update vpar 
         if mirror:
             R = R0 + x[n]
-            dvpar_dt = - mu_m * (B0 * R0) * z[n] / (R**3)
+            dvpar_dt = - mu_m * (B0 * R0) * z[n] / (R**2)
             vpar[n+1] = vpar[n] + dt * dvpar_dt
         else:
             vpar[n+1] = vpar[n]
@@ -123,7 +123,7 @@ plt.legend()
 plt.show()
 
 # ----------------------- B) Drift scan: different v_drift --------------------------------- #
-x0, z0 = 0.0, 0.0
+x0, z0 = 0.01, 0.0
 dt = T0/20000  
 vdrift_list = [0.1, 0.7]
 
@@ -142,11 +142,11 @@ plt.show()
 
 
 # ----------------------- C) Mirror force  ------------------------------------------------- #
-x0, z0 = 0.0, 0.0
+x0, z0 = 0.3, 0.0
 vpar0 = 1.0
 vdrift = 0.1
 dt = T0/20000
-t_end = 2*T0
+t_end = 10*T0
 
 mu_m = 2.0 
 B0 = 1.0  
